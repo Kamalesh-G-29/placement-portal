@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 Placement Command Center | Campus Recruitment &amp; Assessment Engine</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-50: #eef2ff;
+      --primary-100: #e0e7ff;
+      --primary-200: #c7d2fe;
+      --primary-500: #6366f1;
+      --primary-600: #4f46e5;
+      --primary-700: #4338ca;
+      --primary-800: #3730a3;
+      --primary-900: #312e81;
+
+      --blue-500: #2563eb;
+      --blue-600: #1d4ed8;
+      --cyan-500: #06b6d4;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+
+      --success-50: #ecfdf5;
+      --success-100: #d1fae5;
+      --success-500: #10b981;
+      --success-600: #059669;
+
+      --warning-50: #fffbeb;
+      --warning-100: #fef3c7;
+      --warning-500: #f59e0b;
+      --warning-600: #d97706;
+
+      --danger-50: #fef2f2;
+      --danger-100: #fee2e2;
+      --danger-500: #ef4444;
+      --danger-600: #dc2626;
+
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-subtle: #f1f5f9;
+      --bg-surface-elevated: #ffffff;
+      
+      --border-color: #e2e8f0;
+      --border-color-subtle: #edf2f7;
+      --border-focus: #4f46e5;
+
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --text-inverse: #ffffff;
+
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 10px 15px -3px rgba(0,0,0,0.03);
+      --card-shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.07), 0 8px 10px -6px rgba(0,0,0,0.04);
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --transition-base: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b0f19;
+      --bg-surface: #111827;
+      --bg-surface-subtle: #1a2234;
+      --bg-surface-elevated: #1f293d;
+      --border-color: #243049;
+      --border-color-subtle: #1e293b;
+      --border-focus: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --primary-50: #1e1e38;
+      --primary-100: #2a2a54;
+      --success-50: #064e3b;
+      --success-100: #065f46;
+      --warning-50: #451a03;
+      --warning-100: #78350f;
+      --danger-50: #450a0a;
+      --danger-100: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition-base);
+    }
+    [data-theme="dark"] .navbar { background: rgba(17, 24, 39, 0.92); }
+    .nav-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary-600), var(--blue-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      list-style: none;
+    }
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-base);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-tab-btn:hover {
+      color: var(--primary-600);
+      background: var(--primary-50);
+    }
+    .nav-tab-btn.active {
+      color: var(--primary-600);
+      background: var(--primary-50);
+      font-weight: 700;
+    }
+    [data-theme="dark"] .nav-tab-btn.active {
+      color: #a5b4fc;
+      background: var(--primary-100);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+    }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .role-tag {
+      font-size: 0.68rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .role-tag.admin { background: #fee2e2; color: #dc2626; }
+    .role-tag.staff { background: #fef3c7; color: #b45309; }
+    .role-tag.student { background: #d1fae5; color: #047857; }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-base);
+      font-size: 1.05rem;
+    }
+    .btn-icon:hover {
+      background: var(--bg-surface-subtle);
+      border-color: var(--primary-500);
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.3s ease-out forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    .hero-content {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .hero-left h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.3rem;
+    }
+    .hero-subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .main-container {
+      max-width: 1440px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e0e7ff;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .stat-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-base);
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .stat-card.total { border-top: 4px solid #6366f1; }
+    .stat-card.placed { border-top: 4px solid #10b981; }
+    .stat-card.unplaced { border-top: 4px solid #f59e0b; }
+    .stat-card.rate { border-top: 4px solid #8b5cf6; }
+    .stat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .stat-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stat-value { font-size: 2rem; font-weight: 800; font-family: var(--font-mono); margin-bottom: 0.5rem; }
+    .mini-progress { height: 6px; background: var(--bg-surface-subtle); border-radius: var(--radius-full); overflow: hidden; margin-bottom: 0.4rem; }
+    .mini-progress-bar { height: 100%; border-radius: var(--radius-full); transition: width 0.6s ease; }
+
+    /* Button and Form Styles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-base);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--blue-600));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-500), var(--blue-500)); }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover { background: var(--bg-surface-subtle); border-color: var(--primary-500); }
+    .btn-success { background: var(--success-500); color: white; }
+    .btn-success:hover { background: var(--success-600); }
+    .btn-danger { background: var(--danger-500); color: white; }
+    .btn-danger:hover { background: var(--danger-600); }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; border-radius: var(--radius-sm); }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color-subtle);
+    }
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-label { font-size: 0.85rem; font-weight: 600; }
+    .form-control {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition-base);
+    }
+    .form-control:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+    .error-feedback { font-size: 0.75rem; color: var(--danger-500); min-height: 0.9rem; }
+
+    .content-split {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      background: var(--bg-surface-subtle);
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color-subtle);
+    }
+    .search-box { flex: 1 1 200px; position: relative; }
+    .filter-select {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+    .student-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+      min-width: 620px;
+    }
+    .student-table th {
+      background: var(--bg-surface-subtle);
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .student-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-color-subtle);
+      vertical-align: middle;
+    }
+    .student-table tbody tr:hover td { background: var(--bg-surface-subtle); }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .status-badge.placed, .status-badge.pass { background: var(--success-50); color: var(--success-600); border: 1px solid rgba(16,185,129,0.25); }
+    .status-badge.unplaced, .status-badge.fail { background: var(--danger-50); color: var(--danger-600); border: 1px solid rgba(239,68,68,0.25); }
+    .status-badge.draft { background: var(--warning-50); color: var(--warning-600); border: 1px solid rgba(245,158,11,0.25); }
+    .status-badge.published { background: var(--success-50); color: var(--success-600); border: 1px solid rgba(16,185,129,0.25); }
+    .status-badge.closed { background: var(--bg-surface-subtle); color: var(--text-muted); border: 1px solid var(--border-color); }
+
+    .login-container {
+      max-width: 1050px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+    .login-hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1e3a8a 100%);
+      color: white;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .login-hero-badges { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .login-form-pane {
+      padding: 2.5rem 3rem;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .role-tab-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      background: var(--bg-surface-subtle);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+    .role-switcher-btn {
+      padding: 0.6rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition-base);
+    }
+    .role-switcher-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary-600);
+      box-shadow: var(--card-shadow);
+      font-weight: 700;
+    }
+    .quick-demo-accounts {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--bg-surface-subtle);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-color);
+    }
+    .quick-demo-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .demo-btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-demo {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-base);
+      color: var(--text-main);
+    }
+    .btn-demo:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+      color: var(--primary-600);
+    }
+
+    .test-arena-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+    .timer-badge {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(220,38,38,0.3);
+    }
+    .question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-base);
+      background: var(--bg-surface-elevated);
+      font-weight: 500;
+    }
+    .option-label:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+    .option-label.selected {
+      border-color: var(--primary-600);
+      background: var(--primary-50);
+      font-weight: 700;
+      color: var(--primary-800);
+    }
+    [data-theme="dark"] .option-label.selected {
+      background: var(--primary-100);
+      color: #e0e7ff;
+    }
+    .option-radio {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-600);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+    .palette-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-subtle);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition-base);
+    }
+    .palette-btn.answered { background: var(--primary-600); color: white; border-color: var(--primary-600); }
+    .palette-btn.current { outline: 2px solid var(--cyan-500); outline-offset: 2px; }
+
+    .drives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-dialog {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      animation: slideInRight 0.3s ease;
+    }
+    .toast.toast-success { border-left: 4px solid var(--success-500); }
+    .toast.toast-danger { border-left: 4px solid var(--danger-500); }
+    .toast.toast-info { border-left: 4px solid var(--primary-500); }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Print Specific Styles for Official Scorecard */
+    @media print {
+      body * { visibility: hidden; }
+      #printableScorecard, #printableScorecard * { visibility: visible; }
+      #printableScorecard {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px;
+      }
+      .no-print { display: none !important; }
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+      .content-split { grid-template-columns: 1fr; }
+      .login-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" onclick="navigatePage('dashboardPage')">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <span class="brand-title">Placement Command Center</span>
+          <span class="brand-sub">Campus Recruitment &amp; Assessment Engine</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Only fully active for authenticated sessions) -->
+      <div class="nav-links" id="mainNavLinks">
+        <button class="nav-tab-btn active" data-target="dashboardPage" onclick="navigatePage('dashboardPage')">
+          <span>📊</span> Dashboard
+        </button>
+        <button class="nav-tab-btn" data-target="studentsPage" onclick="navigatePage('studentsPage')">
+          <span>👥</span> Students
+        </button>
+        <button class="nav-tab-btn" data-target="testsAdminPage" id="navTestsAdminBtn" onclick="navigatePage('testsAdminPage')">
+          <span>📝</span> Assessments
+        </button>
+        <button class="nav-tab-btn" data-target="testsStudentPage" id="navTestsStudentBtn" onclick="navigatePage('testsStudentPage')">
+          <span>🎯</span> Assessment Portal
+        </button>
+        <button class="nav-tab-btn" data-target="drivesPage" onclick="navigatePage('drivesPage')">
+          <span>💼</span> Campus Drives
+        </button>
+        <button class="nav-tab-btn" data-target="analyticsPage" onclick="navigatePage('analyticsPage')">
+          <span>📈</span> Reports
+        </button>
+      </div>
+
+      <!-- Action Area: Profile, Theme, Auth -->
+      <div class="nav-actions">
+        <div class="user-profile-badge" id="navUserProfile" style="display: none;">
+          <div class="user-avatar" id="navAvatar">A</div>
+          <div>
+            <div style="font-weight: 700; line-height: 1.1;" id="navUserName">Administrator</div>
+            <span class="role-tag admin" id="navRoleTag">Admin</span>
+          </div>
+        </div>
+
+        <button id="themeToggleBtn" class="btn-icon" title="Toggle Light / Dark Mode" onclick="toggleTheme()">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="navAuthBtn" class="btn btn-secondary btn-sm" onclick="handleAuthButtonClick()">
+          <span>🔒</span> Login
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-view" id="loginPage">
+    <div class="login-container">
+      <div class="login-grid">
+        <div class="login-hero">
+          <div>
+            <div class="login-hero-badges">
+              <span class="hero-pill">Placement Operations</span>
+              <span class="hero-pill">Batch 2026</span>
+            </div>
+            <h2 style="font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.8rem;">
+              Campus Placement Command Center
+            </h2>
+            <p style="color: #cbd5e1; font-size: 0.95rem;">
+              Role-Based Access Control platform for placement directors, department faculty evaluators, and student candidates.
+            </p>
+          </div>
+          <div style="font-size: 0.8rem; color: #a5b4fc;">
+            ✦ Real-time CBT Online Test Evaluation &amp; Career Analytics
+          </div>
+        </div>
+
+        <div class="login-form-pane">
+          <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.4rem;">Select Your Role</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Sign in with administrative, faculty monitoring, or student credentials.
+          </p>
+
+          <div class="role-tab-switcher">
+            <button class="role-switcher-btn active" onclick="switchLoginRole('admin', this)">Admin</button>
+            <button class="role-switcher-btn" onclick="switchLoginRole('staff', this)">Staff / Faculty</button>
+            <button class="role-switcher-btn" onclick="switchLoginRole('student', this)">Student Candidate</button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleCustomLogin(event)">
+            <div class="form-group" id="loginIdGroup">
+              <label class="form-label" id="loginIdLabel">Admin ID / Email</label>
+              <input type="text" id="loginIdentifier" class="form-control" placeholder="admin@placement.edu" required>
+            </div>
+
+            <div class="form-group" id="deptSelectGroup" style="display: none;">
+              <label class="form-label">Department</label>
+              <select id="loginDepartment" class="form-control">
+                <option value="CSE">CSE (Computer Science)</option>
+                <option value="ECE">ECE (Electronics &amp; Comm)</option>
+                <option value="EEE">EEE (Electrical &amp; Electronics)</option>
+                <option value="IT">IT (Information Tech)</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password / Security PIN</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              Secure Sign In
+            </button>
+          </form>
+
+          <!-- 1-Click Instant Demo Logins -->
+          <div class="quick-demo-accounts">
+            <div class="quick-demo-title">⚡ 1-Click Instant Demo Login:</div>
+            <div class="demo-btn-group">
+              <button class="btn-demo" onclick="quickLogin('admin')">👑 Admin (Full Access)</button>
+              <button class="btn-demo" onclick="quickLogin('staff', 'CSE')">👩‍🏫 Staff (Faculty Monitoring)</button>
+              <button class="btn-demo" onclick="quickLogin('student', '101')">🧑‍🎓 Student: Arun (101)</button>
+              <button class="btn-demo" onclick="quickLogin('student', '102')">👩‍🎓 Student: Priya (102)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="dashboardPage">
+    <header class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <span class="hero-pill">🎓 Central Placement Cell</span>
+            <span class="hero-pill">Academic Year 2026</span>
+          </div>
+          <h1>Student Placement Command Center</h1>
+          <p class="hero-subtitle">Empowering Students • Connecting Careers • Building Futures</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" id="dashCreateTestBtn" onclick="openCreateTestModal()">➕ Create Test</button>
+          <button class="btn btn-secondary" onclick="exportToCSV()">📥 Export Students CSV</button>
+          <button class="btn btn-secondary" onclick="exportResultsCSV()">📊 Export Test Results CSV</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="dashboard-grid">
+        <div class="stat-card total">
+          <div class="stat-header">
+            <span class="stat-label">Total Students</span>
+            <span style="font-size: 1.3rem;">👥</span>
+          </div>
+          <div class="stat-value" id="statTotalStudents">0</div>
+          <div class="mini-progress"><div class="mini-progress-bar" style="width: 100%; background: #6366f1;"></div></div>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">Registered in Placement 2026</span>
+        </div>
+
+        <div class="stat-card placed">
+          <div class="stat-header">
+            <span class="stat-label">Placed Students</span>
+            <span style="font-size: 1.3rem;">🟢</span>
+          </div>
+          <div class="stat-value" id="statPlacedStudents">0</div>
+          <div class="mini-progress"><div class="mini-progress-bar" id="statPlacedBar" style="background: #10b981;"></div></div>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">Offer conversions</span>
+        </div>
+
+        <div class="stat-card unplaced">
+          <div class="stat-header">
+            <span class="stat-label">Not Placed</span>
+            <span style="font-size: 1.3rem;">🟠</span>
+          </div>
+          <div class="stat-value" id="statUnplacedStudents">0</div>
+          <div class="mini-progress"><div class="mini-progress-bar" id="statUnplacedBar" style="background: #ef4444;"></div></div>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">In training / assessments</span>
+        </div>
+
+        <div class="stat-card rate">
+          <div class="stat-header">
+            <span class="stat-label">Placement Rate</span>
+            <span style="font-size: 1.3rem;">📈</span>
+          </div>
+          <div class="stat-value" id="statPlacementRate">0%</div>
+          <div class="mini-progress"><div class="mini-progress-bar" id="statRateBar" style="background: #8b5cf6;"></div></div>
+          <span style="font-size: 0.76rem; color: var(--text-muted);" id="statTopCgpaSubtext">Top CGPA: --</span>
+        </div>
+      </section>
+
+      <!-- Department Conversion & Online Test Summary -->
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title"><span>🏢</span> Department Placement Conversion</h3>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Real-time</span>
+          </div>
+          <div id="deptDashboardList" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title"><span>📝</span> Assessment Engine Overview</h3>
+            <button class="btn btn-secondary btn-sm" onclick="navigatePage('testsAdminPage')">View All</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="dashboardTestSummaryList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section class="page-view" id="studentsPage">
+    <main class="main-container" style="margin-top: 2rem;">
+      <div class="content-split" id="studentPageSplit">
+        <!-- Admin-Only Student Registration Panel -->
+        <aside class="panel-card" id="studentFormPanel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="formHeading"><span>📝</span> Register Student</h2>
+            <span class="role-tag admin" id="formRoleBadge">ADMIN</span>
+          </div>
+
+          <form id="studentForm" onsubmit="handleStudentFormSubmit(event)" novalidate>
+            <input type="hidden" id="editOriginalRegNo" value="">
+
+            <div class="form-group">
+              <label class="form-label" for="studentName">Student Name *</label>
+              <input type="text" id="studentName" class="form-control" placeholder="e.g. Arun Kumar" required>
+              <div class="error-feedback" id="nameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regNumber">Register Number *</label>
+              <input type="text" id="regNumber" class="form-control" placeholder="e.g. 101 or 710022104001" required>
+              <div class="error-feedback" id="regError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="department">Department *</label>
+              <select id="department" class="form-control" required>
+                <option value="">Select Department</option>
+                <option value="CSE">CSE (Computer Science)</option>
+                <option value="ECE">ECE (Electronics &amp; Comm)</option>
+                <option value="EEE">EEE (Electrical &amp; Electronics)</option>
+                <option value="IT">IT (Information Tech)</option>
+                <option value="Mechanical">Mechanical Engineering</option>
+                <option value="Civil">Civil Engineering</option>
+              </select>
+              <div class="error-feedback" id="deptError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cgpa">CGPA (0.00 - 10.00) *</label>
+              <input type="number" id="cgpa" class="form-control" placeholder="e.g. 8.75" step="0.01" min="0" max="10" required>
+              <div class="error-feedback" id="cgpaError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="placementStatus">Placement Status *</label>
+              <select id="placementStatus" class="form-control" required>
+                <option value="Placed">🟢 Placed</option>
+                <option value="Not Placed">🟠 Not Placed</option>
+              </select>
+              <div class="error-feedback" id="statusError"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <button type="submit" id="submitStudentBtn" class="btn btn-primary">➕ Add Student</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary" onclick="resetFormState()" style="display: none;">✕ Cancel Edit</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Directory Table (Accessible to all roles with RBAC actions) -->
+        <section class="panel-card" style="width: 100%;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title"><span>📋</span> Student Placement Directory</h2>
+              <p style="font-size: 0.8rem; color: var(--text-muted);" id="directoryRbacNotice">Role access: Full Student CRUD enabled.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-secondary btn-sm" onclick="exportToCSV()">📥 Export CSV</button>
+              <button class="btn btn-secondary btn-sm" id="resetDbBtn" onclick="openResetModal()">🔄 Reset Data</button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="search-box">
+              <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search student, reg no, department..." oninput="renderStudentsTable()">
+            </div>
+            <select id="filterDepartment" class="filter-select" onchange="renderStudentsTable()">
+              <option value="ALL">All Departments</option>
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="IT">IT</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+            </select>
+            <select id="filterStatus" class="filter-select" onchange="renderStudentsTable()">
+              <option value="ALL">All Status</option>
+              <option value="Placed">Placed</option>
+              <option value="Not Placed">Not Placed</option>
+            </select>
+            <select id="sortBy" class="filter-select" onchange="renderStudentsTable()">
+              <option value="reg-asc">Reg No (Ascending)</option>
+              <option value="reg-desc">Reg No (Descending)</option>
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="cgpa-desc">CGPA (Highest First)</option>
+              <option value="cgpa-asc">CGPA (Lowest First)</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="student-table" id="studentsTable">
+              <thead>
+                <tr>
+                  <th>Reg No</th>
+                  <th>Student</th>
+                  <th>Dept</th>
+                  <th>CGPA</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+            <div id="tableEmptyState" style="display: none; padding: 3rem 1.5rem; text-align: center;">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📭</div>
+              <h4 style="font-weight: 700;">No Students Registered</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Start building your placement database by registering a student.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <section class="page-view" id="testsAdminPage">
+    <main class="main-container" style="margin-top: 2rem;">
+      <div class="panel-header" style="margin-bottom: 1.5rem;">
+        <div>
+          <h2 class="panel-title" style="font-size: 1.35rem;"><span>🛠️</span> Assessment Management Portal</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);" id="assessmentRbacNotice">
+            Admin: Full Authoring &amp; Publishing • Staff: Test Monitoring &amp; Evaluation Review
+          </p>
+        </div>
+        <button class="btn btn-primary" id="adminCreateTestHeaderBtn" onclick="openCreateTestModal()"><span>➕</span> Create New Test</button>
+      </div>
+
+      <!-- Test Analytics Summary Strip -->
+      <div class="dashboard-grid" style="margin-bottom: 1.5rem;">
+        <div class="stat-card">
+          <div class="stat-header"><span class="stat-label">Total Tests</span><span>📋</span></div>
+          <div class="stat-value" id="statAdminTotalTests">0</div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Active &amp; draft tests</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><span class="stat-label">Total Attended</span><span>🧑‍💻</span></div>
+          <div class="stat-value" id="statAdminTotalAttended">0</div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Student test attempts</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><span class="stat-label">Overall Pass Rate</span><span>🎯</span></div>
+          <div class="stat-value" id="statAdminPassRate">0%</div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);" id="statAdminPassCount">0 passed</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header"><span class="stat-label">Highest Score</span><span>🏆</span></div>
+          <div class="stat-value" id="statAdminHighestScore">0%</div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);" id="statAdminTopScorer">Scorer: --</span>
+        </div>
+      </div>
+
+      <!-- Tests Catalog Table -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3 class="panel-title"><span>📑</span> All Created Assessments</h3>
+        </div>
+        <div class="table-wrapper">
+          <table class="student-table" id="adminTestsTable">
+            <thead>
+              <tr>
+                <th>Test Title</th>
+                <th>Target Company</th>
+                <th>Duration</th>
+                <th>Questions</th>
+                <th>Total / Pass Marks</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTestsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Student Submissions & Evaluation Scorecard Table -->
+      <div class="panel-card" style="margin-top: 1.5rem;">
+        <div class="panel-header">
+          <h3 class="panel-title"><span>📊</span> Student Test Evaluation Logs</h3>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button class="btn btn-secondary btn-sm" onclick="exportResultsCSV()">📥 Export Results CSV</button>
+            <select id="filterTestResults" class="filter-select" onchange="renderAdminResultsTable()">
+              <option value="ALL">All Assessments</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Reg No</th>
+                <th>Department</th>
+                <th>Test Name</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Result</th>
+                <th>Date / Time</th>
+              </tr>
+            </thead>
+            <tbody id="adminResultsTableBody"></tbody>
+          </table>
+          <div id="resultsEmptyState" style="display: none; padding: 2.5rem; text-align: center; color: var(--text-muted);">
+            No students have taken this assessment yet.
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section class="page-view" id="testsStudentPage">
+    <main class="main-container" style="margin-top: 2rem;">
+      <!-- Active Tests Available to Student -->
+      <div id="studentTestCatalogView">
+        <div class="panel-header" style="margin-bottom: 1.5rem;">
+          <div>
+            <h2 class="panel-title" style="font-size: 1.35rem;"><span>🎯</span> Student Recruitment Assessments</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Attempt company mock assessments, qualify for recruitment rounds, and download verified scorecards.</p>
+          </div>
+        </div>
+
+        <div class="drives-grid" id="studentAvailableTestsGrid" style="margin-bottom: 2rem;"></div>
+
+        <!-- Student's Personal Assessment History -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title"><span>📜</span> My Assessment History &amp; Scorecards</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Test Name</th>
+                  <th>Company</th>
+                  <th>Score</th>
+                  <th>Percentage</th>
+                  <th>Status</th>
+                  <th>Date Attempted</th>
+                </tr>
+              </thead>
+              <tbody id="studentHistoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Test Taking Environment with Countdown Timer -->
+      <div id="studentLiveTestArena" style="display: none;">
+        <div class="test-arena-header">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 800;" id="liveTestTitle">Technical Assessment</h2>
+            <span style="font-size: 0.85rem; color: var(--text-muted);" id="liveTestCompanyMeta">Passing Criteria: 60%</span>
+          </div>
+          <div class="timer-badge">
+            <span>⏱️</span> <span id="liveTestTimer">15:00</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; align-items: start;">
+          <div>
+            <div class="question-card">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                <span id="questionCounter">Question 1 of 5</span>
+                <span id="questionMarks">Marks: 2</span>
+              </div>
+              <h3 class="question-title" id="questionText">Loading question...</h3>
+
+              <div class="option-list" id="questionOptionsContainer"></div>
+            </div>
+
+            <!-- Navigation Bar inside Test -->
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <button class="btn btn-secondary" id="prevQuestionBtn" onclick="navigateLiveQuestion(-1)">← Previous</button>
+              <button class="btn btn-primary" id="nextQuestionBtn" onclick="navigateLiveQuestion(1)">Next Question →</button>
+              <button class="btn btn-success" onclick="openSubmitConfirmModal()">🏁 Submit Test</button>
+            </div>
+          </div>
+
+          <!-- Question Palette -->
+          <div class="panel-card">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem;">Question Palette</h4>
+            <div class="palette-grid" id="questionPaletteGrid"></div>
+            <div style="margin-top: 1.25rem; font-size: 0.78rem; display: flex; flex-direction: column; gap: 0.4rem;">
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span style="width: 12px; height: 12px; background: var(--primary-600); border-radius: 2px;"></span> Answered
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span style="width: 12px; height: 12px; background: var(--bg-surface-subtle); border: 1px solid var(--border-color); border-radius: 2px;"></span> Unanswered
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Result Summary & Printable Official Scorecard -->
+      <div id="studentTestResultView" style="display: none;">
+        <div class="panel-card" id="printableScorecard" style="max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem;">
+          <div style="border-bottom: 2px solid var(--border-color); padding-bottom: 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="hero-pill" style="background: var(--primary-500); color: white;">Official Scorecard</span>
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.4rem;" id="scorecardTestTitle">Assessment Evaluation Report</h2>
+              <div style="font-size: 0.85rem; color: var(--text-muted);" id="scorecardCandidateMeta">Candidate: Arun Kumar (101) • Department: CSE</div>
+            </div>
+            <div id="scorecardBadge">
+              <span class="status-badge pass" style="font-size: 1rem; padding: 0.4rem 1rem;">PASS</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: var(--bg-surface-subtle); padding: 1.25rem; border-radius: var(--radius-lg); margin-bottom: 1.75rem;">
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Score Earned</div>
+              <div style="font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono);" id="resultScoreVal">18 / 20</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Percentage</div>
+              <div style="font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono); color: var(--primary-600);" id="resultPctVal">90%</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Evaluation Timestamp</div>
+              <div style="font-size: 0.95rem; font-weight: 700; margin-top: 0.35rem;" id="resultTimeVal">2026-08-31</div>
+            </div>
+          </div>
+
+          <!-- Question Review Section -->
+          <div style="text-align: left; margin-bottom: 1.75rem;">
+            <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Comprehensive Answer Key Review:</h4>
+            <div id="testReviewContainer" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+          </div>
+
+          <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+            <button class="btn btn-secondary" onclick="exitTestResults()">← Return to Portal</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Download / Print Verified Scorecard</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section class="page-view" id="drivesPage">
+    <main class="main-container" style="margin-top: 2rem;">
+      <div class="panel-header" style="margin-bottom: 1.5rem;">
+        <div>
+          <h2 class="panel-title" style="font-size: 1.35rem;"><span>💼</span> 2026 Campus Recruitment Drives</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Verified corporate hiring partnerships &amp; eligibility thresholds.</p>
+        </div>
+        <button class="btn btn-primary" id="adminAddDriveBtn" onclick="openAddDriveModal()">➕ Post New Drive</button>
+      </div>
+
+      <div class="drives-grid" id="campusDrivesGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="analyticsPage">
+    <main class="main-container" style="margin-top: 2rem;">
+      <div class="panel-header" style="margin-bottom: 1.5rem;">
+        <h2 class="panel-title" style="font-size: 1.35rem;"><span>📊</span> Comprehensive Placement Analytics &amp; Reports</h2>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-secondary btn-sm" onclick="exportToCSV()">📥 Export Students CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportResultsCSV()">📥 Export Test Results CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print Report</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div class="panel-card">
+          <div class="panel-header"><h3 class="panel-title" style="font-size: 1rem;"><span>🏆</span> Top CGPA Achievers</h3></div>
+          <div id="analyticsTopList" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header"><h3 class="panel-title" style="font-size: 1rem;"><span>💰</span> Salary Package Distribution (LPA)</h3></div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                <span>Tier 1 (&gt; 8.0 LPA)</span><strong>40%</strong>
+              </div>
+              <div class="mini-progress"><div class="mini-progress-bar" style="width: 40%; background: #10b981;"></div></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                <span>Tier 2 (5.0 - 8.0 LPA)</span><strong>45%</strong>
+              </div>
+              <div class="mini-progress"><div class="mini-progress-bar" style="width: 45%; background: #6366f1;"></div></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+                <span>Tier 3 (3.5 - 5.0 LPA)</span><strong>15%</strong>
+              </div>
+              <div class="mini-progress"><div class="mini-progress-bar" style="width: 15%; background: #f59e0b;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header"><h3 class="panel-title" style="font-size: 1rem;"><span>🔒</span> Academic Verification</h3></div>
+          <div style="text-align: center; padding: 1.5rem 0;">
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--success-500); font-family: var(--font-mono);">100%</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">Synchronized &amp; verified placement data</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Create Test Modal (Admin Only) -->
+  <div class="modal-overlay" id="createTestModal">
+    <div class="modal-dialog">
+      <div class="panel-header">
+        <h3 class="panel-title"><span>➕</span> Author New Assessment</h3>
+        <button class="btn-icon" onclick="closeModal('createTestModal')">✕</button>
+      </div>
+
+      <form id="createTestForm" onsubmit="handleCreateTestSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Test Name *</label>
+          <input type="text" id="newTestTitle" class="form-control" placeholder="e.g. General Aptitude &amp; Technical Round" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target Company Name *</label>
+          <input type="text" id="newTestCompany" class="form-control" placeholder="e.g. TCS, Zoho, Infosys" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Duration (Minutes) *</label>
+            <input type="number" id="newTestDuration" class="form-control" min="1" max="180" value="15" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passing Marks *</label>
+            <input type="number" id="newTestPassingMarks" class="form-control" min="1" value="6" required>
+          </div>
+        </div>
+
+        <!-- Question Builder Section -->
+        <div style="margin: 1.5rem 0; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700;">MCQ Questions (<span id="modalQuestionCount">0</span>)</h4>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openAddQuestionSubModal()">➕ Add MCQ</button>
+          </div>
+          <div id="modalQuestionList" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 180px; overflow-y: auto;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createTestModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Assessment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Question Sub-Modal -->
+  <div class="modal-overlay" id="addQuestionModal" style="z-index: 110;">
+    <div class="modal-dialog">
+      <div class="panel-header">
+        <h3 class="panel-title"><span>📝</span> Add MCQ Question</h3>
+        <button class="btn-icon" onclick="closeModal('addQuestionModal')">✕</button>
+      </div>
+      <form id="addQuestionForm" onsubmit="handleModalAddQuestion(event)">
+        <div class="form-group">
+          <label class="form-label">Question Text *</label>
+          <textarea id="qText" class="form-control" rows="2" placeholder="e.g. What is the time complexity of searching an element in a balanced BST?" required></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group"><label class="form-label">Option A *</label><input type="text" id="qOptA" class="form-control" placeholder="Option A" required></div>
+          <div class="form-group"><label class="form-label">Option B *</label><input type="text" id="qOptB" class="form-control" placeholder="Option B" required></div>
+          <div class="form-group"><label class="form-label">Option C *</label><input type="text" id="qOptC" class="form-control" placeholder="Option C" required></div>
+          <div class="form-group"><label class="form-label">Option D *</label><input type="text" id="qOptD" class="form-control" placeholder="Option D" required></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Correct Option *</label>
+            <select id="qCorrectOpt" class="form-control" required>
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marks Assigned *</label>
+            <input type="number" id="qMarks" class="form-control" min="1" max="20" value="2" required>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('addQuestionModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Drive Modal (Admin Only) -->
+  <div class="modal-overlay" id="addDriveModal">
+    <div class="modal-dialog">
+      <div class="panel-header">
+        <h3 class="panel-title"><span>💼</span> Post New Recruitment Drive</h3>
+        <button class="btn-icon" onclick="closeModal('addDriveModal')">✕</button>
+      </div>
+      <form id="addDriveForm" onsubmit="handleAddDriveSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Company Name *</label>
+          <input type="text" id="driveCompany" class="form-control" placeholder="e.g. Microsoft India" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Role *</label>
+          <input type="text" id="driveRole" class="form-control" placeholder="e.g. Software Engineer" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Package (LPA) *</label>
+            <input type="text" id="drivePackage" class="form-control" placeholder="e.g. 12.0 LPA" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minimum CGPA *</label>
+            <input type="number" id="driveMinCgpa" class="form-control" step="0.01" min="0" max="10" value="7.5" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Eligible Branches *</label>
+          <input type="text" id="driveBranches" class="form-control" placeholder="e.g. CSE, IT, ECE" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addDriveModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit Test Confirmation Modal -->
+  <div class="modal-overlay" id="submitConfirmModal">
+    <div class="modal-dialog" style="max-width: 440px; text-align: center;">
+      <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Submit Assessment?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="submitModalText">
+        Are you sure you want to finish and submit your test answers?
+      </p>
+      <div style="display: flex; justify-content: center; gap: 0.75rem;">
+        <button class="btn btn-secondary" onclick="closeModal('submitConfirmModal')">Continue Test</button>
+        <button class="btn btn-success" onclick="confirmSubmitTest()">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-dialog">
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Confirm Deletion?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="deleteModalText"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('deleteModal')">Cancel</button>
+        <button class="btn btn-danger btn-sm" onclick="executePendingDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset DB Modal -->
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal-dialog">
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Reset Sample Database?</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">This will restore standard students and default campus tests.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('resetModal')">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmResetDatabase()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const STORAGE_KEY_STUDENTS = 'CPC_STUDENTS_DATA';
+    const STORAGE_KEY_USER = 'CPC_ACTIVE_USER';
+    const STORAGE_KEY_THEME = 'CPC_APP_THEME';
+    const STORAGE_KEY_TESTS = 'CPC_TESTS_DATA';
+    const STORAGE_KEY_RESULTS = 'CPC_RESULTS_DATA';
+    const STORAGE_KEY_DRIVES = 'CPC_DRIVES_DATA';
+
+    const DEPARTMENTS = ["CSE", "ECE", "EEE", "IT", "Mechanical", "Civil"];
+
+    const DEFAULT_STUDENTS = [
+      { regNumber: "101", name: "Arun", department: "CSE", cgpa: 8.50, placementStatus: "Placed" },
+      { regNumber: "102", name: "Priya", department: "ECE", cgpa: 9.00, placementStatus: "Not Placed" },
+      { regNumber: "103", name: "Karthik", department: "CSE", cgpa: 8.90, placementStatus: "Placed" },
+      { regNumber: "104", name: "Ananya", department: "IT", cgpa: 7.80, placementStatus: "Not Placed" }
+    ];
+
+    const DEFAULT_DRIVES = [
+      { id: "D1", company: "Zoho Corporation", role: "Software Development Engineer", package: "8.5 LPA", minCgpa: 7.5, branches: "CSE, IT, ECE" },
+      { id: "D2", company: "TCS Digital", role: "Systems Engineer", package: "7.2 LPA", minCgpa: 6.5, branches: "All Branches" },
+      { id: "D3", company: "L&T Technology Services", role: "Embedded Systems Engineer", package: "6.0 LPA", minCgpa: 7.0, branches: "ECE, EEE, Mechanical" },
+      { id: "D4", company: "Infosys Specialist", role: "Specialist Programmer", package: "9.5 LPA", minCgpa: 8.0, branches: "CSE, IT, ECE" }
+    ];
+
+    const DEFAULT_TESTS = [
+      {
+        id: "T101",
+        title: "TCS NQT Aptitude & Logic Assessment",
+        company: "TCS Digital",
+        durationMinutes: 10,
+        passingMarks: 6,
+        status: "Published",
+        questions: [
+          {
+            text: "If a vehicle travels 120 km in 2 hours, what is its average speed in m/s?",
+            options: ["60 m/s", "16.67 m/s", "25 m/s", "30 m/s"],
+            correctIndex: 1,
+            marks: 2
+          },
+          {
+            text: "What is the time complexity of searching an element in a balanced binary search tree (BST)?",
+            options: ["O(1)", "O(n)", "O(log n)", "O(n log n)"],
+            correctIndex: 2,
+            marks: 2
+          },
+          {
+            text: "Which of the following data structures operates in FIFO (First-In, First-Out) order?",
+            options: ["Stack", "Queue", "Tree", "Graph"],
+            correctIndex: 1,
+            marks: 2
+          },
+          {
+            text: "In SQL, which clause is used to filter aggregated records produced by GROUP BY?",
+            options: ["WHERE", "HAVING", "FILTER", "ORDER BY"],
+            correctIndex: 1,
+            marks: 2
+          },
+          {
+            text: "What is the next number in the sequence: 2, 6, 12, 20, 30, ___?",
+            options: ["40", "42", "44", "48"],
+            correctIndex: 1,
+            marks: 2
+          }
+        ]
+      },
+      {
+        id: "T102",
+        title: "Zoho Core Coding & Data Structures",
+        company: "Zoho Corporation",
+        durationMinutes: 15,
+        passingMarks: 5,
+        status: "Published",
+        questions: [
+          {
+            text: "Which sorting algorithm provides the most consistent O(n log n) worst-case performance?",
+            options: ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"],
+            correctIndex: 2,
+            marks: 3
+          },
+          {
+            text: "In Java/C++, what runtime error occurs when recursion has no valid termination condition?",
+            options: ["NullPointerException", "StackOverflowError", "OutOfMemoryError", "Compilation Error"],
+            correctIndex: 1,
+            marks: 3
+          },
+          {
+            text: "Which protocol operates at the Transport Layer of the OSI Model?",
+            options: ["IP", "TCP", "HTTP", "Ethernet"],
+            correctIndex: 1,
+            marks: 2
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_RESULTS = [
+      {
+        id: "RES-101",
+        testId: "T101",
+        testTitle: "TCS NQT Aptitude & Logic Assessment",
+        studentName: "Arun",
+        regNumber: "101",
+        department: "CSE",
+        score: 8,
+        totalMarks: 10,
+        percentage: 80,
+        passed: true,
+        date: "2026-08-30 11:30"
+      },
+      {
+        id: "RES-102",
+        testId: "T101",
+        testTitle: "TCS NQT Aptitude & Logic Assessment",
+        studentName: "Priya",
+        regNumber: "102",
+        department: "ECE",
+        score: 4,
+        totalMarks: 10,
+        percentage: 40,
+        passed: false,
+        date: "2026-08-31 09:15"
+      }
+    ];
+
+    /* Application State */
+    let students = [];
+    let tests = [];
+    let results = [];
+    let drives = [];
+    let currentUser = null;
+    let currentLoginRole = 'admin';
+
+    // Test Builder State
+    let pendingModalQuestions = [];
+
+    // Active Live Test Taking State
+    let activeTest = null;
+    let activeTestAnswers = {};
+    let activeQuestionIndex = 0;
+    let testTimerInterval = null;
+    let remainingSeconds = 0;
+
+    let pendingDeleteAction = null;
+
+    function initTheme() {
+      const theme = localStorage.getItem(STORAGE_KEY_THEME) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeIcon').textContent = theme === 'dark' ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const target = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', target);
+      localStorage.setItem(STORAGE_KEY_THEME, target);
+      document.getElementById('themeIcon').textContent = target === 'dark' ? '🌙' : '☀️';
+      showToast(`Switched to ${target} mode`, 'info');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `<span>${type === 'danger' ? '✕' : type === 'info' ? 'ℹ️' : '✓'}</span> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function navigatePage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLoginRole(role, btnElement) {
+      currentLoginRole = role;
+      document.querySelectorAll('.role-switcher-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      const idLabel = document.getElementById('loginIdLabel');
+      const idInput = document.getElementById('loginIdentifier');
+      const deptGroup = document.getElementById('deptSelectGroup');
+
+      if (role === 'admin') {
+        idLabel.textContent = 'Admin ID / Email';
+        idInput.placeholder = 'admin@placement.edu';
+        deptGroup.style.display = 'none';
+      } else if (role === 'staff') {
+        idLabel.textContent = 'Faculty Staff ID';
+        idInput.placeholder = 'staff.faculty@placement.edu';
+        deptGroup.style.display = 'flex';
+      } else {
+        idLabel.textContent = 'Student Register Number';
+        idInput.placeholder = 'e.g. 101 or 102';
+        deptGroup.style.display = 'none';
+      }
+    }
+
+    function quickLogin(role, meta) {
+      if (role === 'admin') {
+        setCurrentUser({ role: 'admin', name: 'Placement Director', title: 'System Administrator', dept: 'All' });
+      } else if (role === 'staff') {
+        setCurrentUser({ role: 'staff', name: 'Faculty Evaluator', title: 'Staff Coordinator', dept: meta || 'CSE' });
+      } else if (role === 'student') {
+        const s = students.find(item => item.regNumber === meta) || students[0];
+        setCurrentUser({ role: 'student', name: s.name, regNo: s.regNumber, dept: s.department });
+      }
+      showToast(`Signed in as ${currentUser.name} (${currentUser.role.toUpperCase()})`, 'success');
+      navigatePage('dashboardPage');
+      updateUiForRole();
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentifier').value.trim();
+      const dept = document.getElementById('loginDepartment').value;
+
+      if (currentLoginRole === 'admin') {
+        setCurrentUser({ role: 'admin', name: 'Placement Director', dept: 'All' });
+      } else if (currentLoginRole === 'staff') {
+        setCurrentUser({ role: 'staff', name: `Faculty Coord (${dept})`, dept: dept });
+      } else {
+        const found = students.find(s => s.regNumber === id);
+        if (found) {
+          setCurrentUser({ role: 'student', name: found.name, regNo: found.regNumber, dept: found.department });
+        } else {
+          setCurrentUser({ role: 'student', name: `Student (${id})`, regNo: id, dept: 'CSE' });
+        }
+      }
+      showToast(`Welcome ${currentUser.name}!`, 'success');
+      navigatePage('dashboardPage');
+      updateUiForRole();
+    }
+
+    function setCurrentUser(user) {
+      currentUser = user;
+      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user));
+    }
+
+    function handleAuthButtonClick() {
+      if (currentUser) {
+        currentUser = null;
+        localStorage.removeItem(STORAGE_KEY_USER);
+        showToast('Logged out successfully', 'info');
+        updateUiForRole();
+        navigatePage('loginPage');
+      } else {
+        navigatePage('loginPage');
+      }
+    }
+
+    function updateUiForRole() {
+      const profile = document.getElementById('navUserProfile');
+      const authBtn = document.getElementById('navAuthBtn');
+      const navTestsAdminBtn = document.getElementById('navTestsAdminBtn');
+      const navTestsStudentBtn = document.getElementById('navTestsStudentBtn');
+      const formPanel = document.getElementById('studentFormPanel');
+      const resetBtn = document.getElementById('resetDbBtn');
+      const dashCreateTestBtn = document.getElementById('dashCreateTestBtn');
+      const adminCreateTestHeaderBtn = document.getElementById('adminCreateTestHeaderBtn');
+      const adminAddDriveBtn = document.getElementById('adminAddDriveBtn');
+      const directoryRbacNotice = document.getElementById('directoryRbacNotice');
+      const assessmentRbacNotice = document.getElementById('assessmentRbacNotice');
+
+      if (currentUser) {
+        profile.style.display = 'flex';
+        document.getElementById('navUserName').textContent = currentUser.name;
+        document.getElementById('navAvatar').textContent = currentUser.name.charAt(0);
+        const tag = document.getElementById('navRoleTag');
+        tag.textContent = currentUser.role;
+        tag.className = `role-tag ${currentUser.role}`;
+
+        authBtn.innerHTML = '<span>🚪</span> Logout';
+        authBtn.classList.replace('btn-secondary', 'btn-danger');
+
+        if (currentUser.role === 'admin') {
+          // ADMIN: Full Master Access
+          navTestsAdminBtn.style.display = 'flex';
+          navTestsStudentBtn.style.display = 'none';
+          formPanel.style.display = 'block';
+          if (resetBtn) resetBtn.style.display = 'inline-flex';
+          if (dashCreateTestBtn) dashCreateTestBtn.style.display = 'inline-flex';
+          if (adminCreateTestHeaderBtn) adminCreateTestHeaderBtn.style.display = 'inline-flex';
+          if (adminAddDriveBtn) adminAddDriveBtn.style.display = 'inline-flex';
+          if (directoryRbacNotice) directoryRbacNotice.textContent = 'Admin Mode: Full CRUD (Add / Edit / Delete) permissions enabled.';
+          if (assessmentRbacNotice) assessmentRbacNotice.textContent = 'Admin Mode: Full Authoring, Publishing, and Assessment deletion enabled.';
+        } else if (currentUser.role === 'staff') {
+          // STAFF: Monitoring & Analytics Only
+          navTestsAdminBtn.style.display = 'flex';
+          navTestsStudentBtn.style.display = 'none';
+          formPanel.style.display = 'none'; // Strictly No Add Student
+          if (resetBtn) resetBtn.style.display = 'none';
+          if (dashCreateTestBtn) dashCreateTestBtn.style.display = 'none';
+          if (adminCreateTestHeaderBtn) adminCreateTestHeaderBtn.style.display = 'none'; // Strictly No Create Test
+          if (adminAddDriveBtn) adminAddDriveBtn.style.display = 'none';
+          if (directoryRbacNotice) directoryRbacNotice.textContent = 'Staff Monitoring Mode: Read-only student directory inspection.';
+          if (assessmentRbacNotice) assessmentRbacNotice.textContent = 'Staff Monitoring Mode: Read-only assessment and score logs view.';
+        } else {
+          // STUDENT: Candidate Portal
+          navTestsAdminBtn.style.display = 'none';
+          navTestsStudentBtn.style.display = 'flex';
+          formPanel.style.display = 'none';
+          if (resetBtn) resetBtn.style.display = 'none';
+          if (dashCreateTestBtn) dashCreateTestBtn.style.display = 'none';
+          if (adminAddDriveBtn) adminAddDriveBtn.style.display = 'none';
+          if (directoryRbacNotice) directoryRbacNotice.textContent = 'Candidate Portal: View peer directory & status.';
+        }
+      } else {
+        profile.style.display = 'none';
+        authBtn.innerHTML = '<span>🔒</span> Login';
+        authBtn.classList.replace('btn-danger', 'btn-secondary');
+        navTestsAdminBtn.style.display = 'flex';
+        navTestsStudentBtn.style.display = 'none';
+        formPanel.style.display = 'block';
+        if (resetBtn) resetBtn.style.display = 'inline-flex';
+        if (dashCreateTestBtn) dashCreateTestBtn.style.display = 'inline-flex';
+        if (adminCreateTestHeaderBtn) adminCreateTestHeaderBtn.style.display = 'inline-flex';
+      }
+
+      renderStudentsTable();
+      renderAdminTestsTable();
+      renderAdminResultsTable();
+      renderStudentAssessmentHub();
+      renderCampusDrives();
+      updateMetricsAndAnalytics();
+    }
+
+    function loadData() {
+      try {
+        const sRaw = localStorage.getItem(STORAGE_KEY_STUDENTS);
+        students = sRaw ? JSON.parse(sRaw) : [...DEFAULT_STUDENTS];
+
+        const tRaw = localStorage.getItem(STORAGE_KEY_TESTS);
+        tests = tRaw ? JSON.parse(tRaw) : [...DEFAULT_TESTS];
+
+        const rRaw = localStorage.getItem(STORAGE_KEY_RESULTS);
+        results = rRaw ? JSON.parse(rRaw) : [...DEFAULT_RESULTS];
+
+        const dRaw = localStorage.getItem(STORAGE_KEY_DRIVES);
+        drives = dRaw ? JSON.parse(dRaw) : [...DEFAULT_DRIVES];
+
+        const uRaw = localStorage.getItem(STORAGE_KEY_USER);
+        if (uRaw) currentUser = JSON.parse(uRaw);
+      } catch (e) {
+        students = [...DEFAULT_STUDENTS];
+        tests = [...DEFAULT_TESTS];
+        results = [...DEFAULT_RESULTS];
+        drives = [...DEFAULT_DRIVES];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+      localStorage.setItem(STORAGE_KEY_TESTS, JSON.stringify(tests));
+      localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(results));
+      localStorage.setItem(STORAGE_KEY_DRIVES, JSON.stringify(drives));
+    }
+
+    function handleStudentFormSubmit(e) {
+      e.preventDefault();
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can add or modify students.', 'danger');
+        return;
+      }
+
+      const name = document.getElementById('studentName').value.trim();
+      const reg = document.getElementById('regNumber').value.trim();
+      const dept = document.getElementById('department').value;
+      const cgpa = parseFloat(document.getElementById('cgpa').value);
+      const status = document.getElementById('placementStatus').value;
+      const originalReg = document.getElementById('editOriginalRegNo').value.trim();
+
+      if (!name || name.length < 2) {
+        showToast('Name must be at least 2 characters', 'danger');
+        return;
+      }
+      if (!reg) {
+        showToast('Register number is required', 'danger');
+        return;
+      }
+      const isDup = students.some(s => (!originalReg || s.regNumber !== originalReg) && s.regNumber.toLowerCase() === reg.toLowerCase());
+      if (isDup) {
+        showToast('Register number already exists', 'danger');
+        return;
+      }
+      if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+        showToast('CGPA must be strictly between 0.00 and 10.00', 'danger');
+        return;
+      }
+
+      if (originalReg) {
+        const idx = students.findIndex(s => s.regNumber === originalReg);
+        if (idx !== -1) {
+          students[idx] = { regNumber: reg, name, department: dept, cgpa, placementStatus: status };
+          showToast(`Updated record for ${name}`, 'success');
+        }
+      } else {
+        students.push({ regNumber: reg, name, department: dept, cgpa, placementStatus: status });
+        showToast(`Student ${name} registered successfully!`, 'success');
+      }
+
+      saveData();
+      resetFormState();
+      renderStudentsTable();
+      updateMetricsAndAnalytics();
+    }
+
+    function startEditStudent(regNo) {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can edit student records.', 'danger');
+        return;
+      }
+
+      const student = students.find(s => s.regNumber === regNo);
+      if (!student) return;
+
+      document.getElementById('editOriginalRegNo').value = student.regNumber;
+      document.getElementById('studentName').value = student.name;
+      document.getElementById('regNumber').value = student.regNumber;
+      document.getElementById('department').value = student.department;
+      document.getElementById('cgpa').value = student.cgpa;
+      document.getElementById('placementStatus').value = student.placementStatus;
+
+      document.getElementById('formHeading').innerHTML = '<span>✏️</span> Edit Student';
+      document.getElementById('submitStudentBtn').textContent = '✓ Update Student';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      navigatePage('studentsPage');
+    }
+
+    function resetFormState() {
+      document.getElementById('studentForm').reset();
+      document.getElementById('editOriginalRegNo').value = '';
+      document.getElementById('formHeading').innerHTML = '<span>📝</span> Register Student';
+      document.getElementById('submitStudentBtn').textContent = '➕ Add Student';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function openDeleteStudentModal(regNo) {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can delete records.', 'danger');
+        return;
+      }
+      pendingDeleteAction = { type: 'student', id: regNo };
+      document.getElementById('deleteModalText').textContent = `Are you sure you want to remove student with register number ${regNo}?`;
+      document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function executePendingDelete() {
+      if (!pendingDeleteAction) return;
+      if (pendingDeleteAction.type === 'student') {
+        students = students.filter(s => s.regNumber !== pendingDeleteAction.id);
+        showToast('Student record deleted', 'danger');
+      } else if (pendingDeleteAction.type === 'test') {
+        tests = tests.filter(t => t.id !== pendingDeleteAction.id);
+        showToast('Assessment removed', 'danger');
+      }
+      saveData();
+      closeModal('deleteModal');
+      renderStudentsTable();
+      renderAdminTestsTable();
+      renderStudentAssessmentHub();
+      updateMetricsAndAnalytics();
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    function confirmResetDatabase() {
+      students = [...DEFAULT_STUDENTS];
+      tests = [...DEFAULT_TESTS];
+      results = [...DEFAULT_RESULTS];
+      drives = [...DEFAULT_DRIVES];
+      saveData();
+      closeModal('resetModal');
+      showToast('Database reset to defaults', 'info');
+      updateUiForRole();
+    }
+
+    function renderStudentsTable() {
+      const tbody = document.getElementById('studentsTableBody');
+      const emptyState = document.getElementById('tableEmptyState');
+      const table = document.getElementById('studentsTable');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const deptFilter = document.getElementById('filterDepartment')?.value || 'ALL';
+      const statusFilter = document.getElementById('filterStatus')?.value || 'ALL';
+      const sort = document.getElementById('sortBy')?.value || 'reg-asc';
+
+      let filtered = students.filter(s => {
+        const matchesSearch = s.name.toLowerCase().includes(search) || s.regNumber.toLowerCase().includes(search) || s.department.toLowerCase().includes(search);
+        const matchesDept = deptFilter === 'ALL' || s.department === deptFilter;
+        const matchesStatus = statusFilter === 'ALL' || s.placementStatus === statusFilter;
+        return matchesSearch && matchesDept && matchesStatus;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === 'reg-asc') return a.regNumber.localeCompare(b.regNumber, undefined, { numeric: true });
+        if (sort === 'reg-desc') return b.regNumber.localeCompare(a.regNumber, undefined, { numeric: true });
+        if (sort === 'name-asc') return a.name.localeCompare(b.name);
+        if (sort === 'cgpa-desc') return b.cgpa - a.cgpa;
+        if (sort === 'cgpa-asc') return a.cgpa - b.cgpa;
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        table.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+      table.style.display = 'table';
+      emptyState.style.display = 'none';
+
+      // RBAC Permission check for Edit & Delete buttons: Only Admin has access
+      const isAdmin = currentUser?.role === 'admin' || !currentUser;
+
+      filtered.forEach(s => {
+        const tr = document.createElement('tr');
+        const cgpaPct = (s.cgpa / 10) * 100;
+
+        tr.innerHTML = `
+          <td><strong>${s.regNumber}</strong></td>
+          <td>${s.name}</td>
+          <td><span class="role-tag" style="background: var(--bg-surface-subtle);">${s.department}</span></td>
+          <td>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-family:var(--font-mono);">
+              <strong>${s.cgpa.toFixed(2)}</strong><span>/10</span>
+            </div>
+            <div class="mini-progress"><div class="mini-progress-bar" style="width: ${cgpaPct}%; background: ${s.cgpa >= 8.5 ? '#10b981' : '#6366f1'};"></div></div>
+          </td>
+          <td>
+            <span class="status-badge ${s.placementStatus === 'Placed' ? 'placed' : 'unplaced'}">
+              ${s.placementStatus === 'Placed' ? '🟢 Placed' : '🟠 Not Placed'}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            ${isAdmin ? `
+              <button class="btn btn-secondary btn-sm" onclick="startEditStudent('${s.regNumber}')">✏️</button>
+              <button class="btn btn-secondary btn-sm" onclick="openDeleteStudentModal('${s.regNumber}')">🗑️</button>
+            ` : '<span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Read Only</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openCreateTestModal() {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can author new assessments.', 'danger');
+        return;
+      }
+      pendingModalQuestions = [];
+      document.getElementById('createTestForm').reset();
+      renderModalQuestionsList();
+      document.getElementById('createTestModal').classList.add('active');
+    }
+
+    function openAddQuestionSubModal() {
+      document.getElementById('addQuestionForm').reset();
+      document.getElementById('addQuestionModal').classList.add('active');
+    }
+
+    function handleModalAddQuestion(e) {
+      e.preventDefault();
+      const text = document.getElementById('qText').value.trim();
+      const optA = document.getElementById('qOptA').value.trim();
+      const optB = document.getElementById('qOptB').value.trim();
+      const optC = document.getElementById('qOptC').value.trim();
+      const optD = document.getElementById('qOptD').value.trim();
+      const correctIndex = parseInt(document.getElementById('qCorrectOpt').value, 10);
+      const marks = parseInt(document.getElementById('qMarks').value, 10) || 2;
+
+      pendingModalQuestions.push({
+        text,
+        options: [optA, optB, optC, optD],
+        correctIndex,
+        marks
+      });
+
+      closeModal('addQuestionModal');
+      renderModalQuestionsList();
+      showToast('MCQ Question added to draft', 'success');
+    }
+
+    function deleteModalQuestion(idx) {
+      pendingModalQuestions.splice(idx, 1);
+      renderModalQuestionsList();
+    }
+
+    function renderModalQuestionsList() {
+      const container = document.getElementById('modalQuestionList');
+      const countSpan = document.getElementById('modalQuestionCount');
+      countSpan.textContent = pendingModalQuestions.length;
+      container.innerHTML = '';
+
+      if (pendingModalQuestions.length === 0) {
+        container.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted);">No questions added yet. Click "+ Add MCQ" to start.</div>';
+        return;
+      }
+
+      pendingModalQuestions.forEach((q, idx) => {
+        const item = document.createElement('div');
+        item.style.cssText = 'padding:0.6rem; background:var(--bg-surface-subtle); border-radius:var(--radius-sm); font-size:0.82rem; display:flex; justify-content:space-between; align-items:center;';
+        item.innerHTML = `
+          <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:80%;">
+            <strong>Q${idx+1}:</strong> ${q.text} <span style="color:var(--primary-600);">(${q.marks} marks)</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="deleteModalQuestion(${idx})">🗑️</button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function handleCreateTestSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTestTitle').value.trim();
+      const company = document.getElementById('newTestCompany').value.trim();
+      const durationMinutes = parseInt(document.getElementById('newTestDuration').value, 10) || 15;
+      const passingMarks = parseInt(document.getElementById('newTestPassingMarks').value, 10) || 5;
+
+      if (pendingModalQuestions.length === 0) {
+        showToast('Please add at least 1 MCQ question to the test', 'danger');
+        return;
+      }
+
+      const newTest = {
+        id: 'T' + (100 + tests.length + 1),
+        title,
+        company,
+        durationMinutes,
+        passingMarks,
+        status: 'Published',
+        questions: [...pendingModalQuestions]
+      };
+
+      tests.push(newTest);
+      saveData();
+      closeModal('createTestModal');
+      showToast(`Assessment "${title}" published successfully!`, 'success');
+      renderAdminTestsTable();
+      renderStudentAssessmentHub();
+      updateMetricsAndAnalytics();
+    }
+
+    function toggleTestStatus(testId) {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can toggle assessment status.', 'danger');
+        return;
+      }
+      const test = tests.find(t => t.id === testId);
+      if (!test) return;
+      if (test.status === 'Published') test.status = 'Closed';
+      else if (test.status === 'Closed') test.status = 'Draft';
+      else test.status = 'Published';
+
+      saveData();
+      renderAdminTestsTable();
+      renderStudentAssessmentHub();
+      showToast(`Test status changed to ${test.status}`, 'info');
+    }
+
+    function deleteTest(testId) {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can delete assessments.', 'danger');
+        return;
+      }
+      pendingDeleteAction = { type: 'test', id: testId };
+      document.getElementById('deleteModalText').textContent = `Are you sure you want to delete assessment (${testId})?`;
+      document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function renderAdminTestsTable() {
+      const tbody = document.getElementById('adminTestsTableBody');
+      const selectFilter = document.getElementById('filterTestResults');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (selectFilter) {
+        const currentVal = selectFilter.value;
+        selectFilter.innerHTML = '<option value="ALL">All Assessments</option>';
+        tests.forEach(t => {
+          selectFilter.innerHTML += `<option value="${t.id}">${t.title}</option>`;
+        });
+        selectFilter.value = currentVal;
+      }
+
+      const isAdmin = currentUser?.role === 'admin' || !currentUser;
+
+      tests.forEach(t => {
+        const totalMarks = t.questions.reduce((sum, q) => sum + (q.marks || 2), 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${t.title}</strong></td>
+          <td>${t.company}</td>
+          <td>⏱️ ${t.durationMinutes} mins</td>
+          <td>${t.questions.length} MCQs</td>
+          <td><strong>${totalMarks}</strong> / pass: ${t.passingMarks}</td>
+          <td><span class="status-badge ${t.status.toLowerCase()}">${t.status}</span></td>
+          <td style="text-align: right;">
+            ${isAdmin ? `
+              <button class="btn btn-secondary btn-sm" onclick="toggleTestStatus('${t.id}')">🔄 Status</button>
+              <button class="btn btn-secondary btn-sm" onclick="deleteTest('${t.id}')">🗑️</button>
+            ` : '<span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Monitored</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAdminResultsTable() {
+      const tbody = document.getElementById('adminResultsTableBody');
+      const empty = document.getElementById('resultsEmptyState');
+      const filter = document.getElementById('filterTestResults')?.value || 'ALL';
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const filtered = filter === 'ALL' ? results : results.filter(r => r.testId === filter);
+
+      if (filtered.length === 0) {
+        if (empty) empty.style.display = 'block';
+        return;
+      }
+      if (empty) empty.style.display = 'none';
+
+      filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${r.studentName}</strong></td>
+          <td>${r.regNumber}</td>
+          <td><span class="role-tag">${r.department || 'ENGG'}</span></td>
+          <td>${r.testTitle}</td>
+          <td><strong>${r.score}</strong> / ${r.totalMarks}</td>
+          <td>${r.percentage}%</td>
+          <td><span class="status-badge ${r.passed ? 'pass' : 'fail'}">${r.passed ? '🟢 PASS' : '🔴 FAIL'}</span></td>
+          <td style="font-size: 0.78rem; color: var(--text-muted);">${r.date}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderStudentAssessmentHub() {
+      const container = document.getElementById('studentAvailableTestsGrid');
+      const historyTbody = document.getElementById('studentHistoryTableBody');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const published = tests.filter(t => t.status === 'Published');
+      if (published.length === 0) {
+        container.innerHTML = '<div style="grid-column: 1/-1; padding:2rem; text-align:center; color:var(--text-muted);">No active campus assessments scheduled right now.</div>';
+      } else {
+        published.forEach(t => {
+          const totalMarks = t.questions.reduce((sum, q) => sum + (q.marks || 2), 0);
+          const card = document.createElement('div');
+          card.className = 'panel-card';
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.justifyContent = 'space-between';
+          card.innerHTML = `
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+                <h3 style="font-weight:800; font-size:1.1rem;">${t.title}</h3>
+                <span class="role-tag" style="background:var(--primary-50); color:var(--primary-600);">${t.company}</span>
+              </div>
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                ⏱️ Duration: <strong>${t.durationMinutes} mins</strong> • ${t.questions.length} MCQs • Total: ${totalMarks} marks (Pass: ${t.passingMarks})
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="startLiveTest('${t.id}')">🚀 Start Assessment</button>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      if (historyTbody) {
+        historyTbody.innerHTML = '';
+        const userReg = currentUser?.regNo || '101';
+        const userHistory = results.filter(r => r.regNumber === userReg);
+
+        if (userHistory.length === 0) {
+          historyTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No completed tests recorded yet.</td></tr>';
+        } else {
+          userHistory.forEach(h => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${h.testTitle}</strong></td>
+              <td>Recruitment Mock</td>
+              <td>${h.score} / ${h.totalMarks}</td>
+              <td>${h.percentage}%</td>
+              <td><span class="status-badge ${h.passed ? 'pass' : 'fail'}">${h.passed ? 'PASS' : 'FAIL'}</span></td>
+              <td style="font-size:0.8rem; color:var(--text-muted);">${h.date}</td>
+            `;
+            historyTbody.appendChild(tr);
+          });
+        }
+      }
+    }
+
+    function startLiveTest(testId) {
+      activeTest = tests.find(t => t.id === testId);
+      if (!activeTest) return;
+
+      activeTestAnswers = {};
+      activeQuestionIndex = 0;
+      remainingSeconds = activeTest.durationMinutes * 60;
+
+      document.getElementById('studentTestCatalogView').style.display = 'none';
+      document.getElementById('studentTestResultView').style.display = 'none';
+      document.getElementById('studentLiveTestArena').style.display = 'block';
+
+      document.getElementById('liveTestTitle').textContent = activeTest.title;
+      document.getElementById('liveTestCompanyMeta').textContent = `Target: ${activeTest.company} • Pass criteria: ${activeTest.passingMarks} marks`;
+
+      startTimer();
+      renderLiveQuestion();
+      renderQuestionPalette();
+    }
+
+    function startTimer() {
+      clearInterval(testTimerInterval);
+      updateTimerDisplay();
+
+      testTimerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(testTimerInterval);
+          showToast('Time is up! Auto-submitting assessment...', 'info');
+          evaluateAndSubmitTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      document.getElementById('liveTestTimer').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function renderLiveQuestion() {
+      if (!activeTest || !activeTest.questions[activeQuestionIndex]) return;
+      const q = activeTest.questions[activeQuestionIndex];
+
+      document.getElementById('questionCounter').textContent = `Question ${activeQuestionIndex + 1} of ${activeTest.questions.length}`;
+      document.getElementById('questionMarks').textContent = `Marks: ${q.marks || 2}`;
+      document.getElementById('questionText').textContent = q.text;
+
+      const container = document.getElementById('questionOptionsContainer');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = activeTestAnswers[activeQuestionIndex] === idx;
+        const label = document.createElement('label');
+        label.className = `option-label ${isSelected ? 'selected' : ''}`;
+        label.onclick = () => selectOption(idx);
+
+        label.innerHTML = `
+          <input type="radio" name="opt" class="option-radio" ${isSelected ? 'checked' : ''}>
+          <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+        `;
+        container.appendChild(label);
+      });
+
+      document.getElementById('prevQuestionBtn').disabled = activeQuestionIndex === 0;
+      document.getElementById('nextQuestionBtn').textContent = activeQuestionIndex === activeTest.questions.length - 1 ? 'Last Question' : 'Next Question →';
+
+      renderQuestionPalette();
+    }
+
+    function selectOption(optIndex) {
+      activeTestAnswers[activeQuestionIndex] = optIndex;
+      renderLiveQuestion();
+    }
+
+    function navigateLiveQuestion(dir) {
+      const nextIdx = activeQuestionIndex + dir;
+      if (nextIdx >= 0 && nextIdx < activeTest.questions.length) {
+        activeQuestionIndex = nextIdx;
+        renderLiveQuestion();
+      }
+    }
+
+    function renderQuestionPalette() {
+      const grid = document.getElementById('questionPaletteGrid');
+      if (!grid || !activeTest) return;
+      grid.innerHTML = '';
+
+      activeTest.questions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        const isAnswered = activeTestAnswers[idx] !== undefined;
+        const isCurrent = idx === activeQuestionIndex;
+
+        btn.className = `palette-btn ${isAnswered ? 'answered' : ''} ${isCurrent ? 'current' : ''}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          activeQuestionIndex = idx;
+          renderLiveQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function openSubmitConfirmModal() {
+      const totalQ = activeTest.questions.length;
+      const answeredQ = Object.keys(activeTestAnswers).length;
+      document.getElementById('submitModalText').textContent = `You have answered ${answeredQ} of ${totalQ} questions. Confirm test submission?`;
+      document.getElementById('submitConfirmModal').classList.add('active');
+    }
+
+    function confirmSubmitTest() {
+      closeModal('submitConfirmModal');
+      clearInterval(testTimerInterval);
+      evaluateAndSubmitTest();
+    }
+
+    function evaluateAndSubmitTest() {
+      let earnedScore = 0;
+      let totalMarks = 0;
+
+      activeTest.questions.forEach((q, idx) => {
+        const qMarks = q.marks || 2;
+        totalMarks += qMarks;
+        if (activeTestAnswers[idx] === q.correctIndex) {
+          earnedScore += qMarks;
+        }
+      });
+
+      const percentage = Math.round((earnedScore / totalMarks) * 100);
+      const passed = earnedScore >= activeTest.passingMarks;
+
+      const studentName = currentUser?.name || 'Arun';
+      const regNo = currentUser?.regNo || '101';
+      const department = currentUser?.dept || 'CSE';
+      const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 16);
+
+      const submissionRecord = {
+        id: 'RES-' + Date.now().toString().slice(-4),
+        testId: activeTest.id,
+        testTitle: activeTest.title,
+        studentName,
+        regNumber: regNo,
+        department,
+        score: earnedScore,
+        totalMarks,
+        percentage,
+        passed,
+        date: timestamp
+      };
+
+      results.unshift(submissionRecord);
+      saveData();
+
+      // Show Result / Scorecard View
+      document.getElementById('studentLiveTestArena').style.display = 'none';
+      document.getElementById('studentTestResultView').style.display = 'block';
+
+      document.getElementById('scorecardTestTitle').textContent = `${activeTest.title} - Scorecard`;
+      document.getElementById('scorecardCandidateMeta').textContent = `Candidate: ${studentName} (${regNo}) • Department: ${department}`;
+      document.getElementById('resultScoreVal').textContent = `${earnedScore} / ${totalMarks}`;
+      document.getElementById('resultPctVal').textContent = `${percentage}%`;
+      document.getElementById('resultTimeVal').textContent = timestamp;
+      document.getElementById('scorecardBadge').innerHTML = passed
+        ? `<span class="status-badge pass" style="font-size:1rem; padding:0.4rem 1rem;">🟢 PASSED</span>`
+        : `<span class="status-badge fail" style="font-size:1rem; padding:0.4rem 1rem;">🔴 FAILED</span>`;
+
+      // Render Question Review with Answer Key Explanations
+      const reviewContainer = document.getElementById('testReviewContainer');
+      reviewContainer.innerHTML = '';
+
+      activeTest.questions.forEach((q, idx) => {
+        const userChoice = activeTestAnswers[idx];
+        const isCorrect = userChoice === q.correctIndex;
+        const reviewItem = document.createElement('div');
+        reviewItem.style.cssText = `padding: 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: ${isCorrect ? 'var(--success-50)' : 'var(--danger-50)'};`;
+
+        reviewItem.innerHTML = `
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem;">
+            Q${idx+1}: ${q.text}
+          </div>
+          <div style="font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.25rem;">
+            <div><strong>Your Answer:</strong> ${userChoice !== undefined ? q.options[userChoice] : '<span style="color:red;">Not Answered</span>'} ${isCorrect ? '✅ (Correct)' : '❌ (Incorrect)'}</div>
+            <div><strong>Correct Answer Key:</strong> ${q.options[q.correctIndex]}</div>
+          </div>
+        `;
+        reviewContainer.appendChild(reviewItem);
+      });
+
+      updateMetricsAndAnalytics();
+      renderAdminResultsTable();
+    }
+
+    function exitTestResults() {
+      document.getElementById('studentTestResultView').style.display = 'none';
+      document.getElementById('studentTestCatalogView').style.display = 'block';
+      renderStudentAssessmentHub();
+    }
+
+    function openAddDriveModal() {
+      if (currentUser && currentUser.role !== 'admin') {
+        showToast('Unauthorized: Only Admin can post recruitment drives.', 'danger');
+        return;
+      }
+      document.getElementById('addDriveForm').reset();
+      document.getElementById('addDriveModal').classList.add('active');
+    }
+
+    function handleAddDriveSubmit(e) {
+      e.preventDefault();
+      const company = document.getElementById('driveCompany').value.trim();
+      const role = document.getElementById('driveRole').value.trim();
+      const pkg = document.getElementById('drivePackage').value.trim();
+      const minCgpa = parseFloat(document.getElementById('driveMinCgpa').value) || 7.0;
+      const branches = document.getElementById('driveBranches').value.trim();
+
+      const newDrive = {
+        id: 'D' + (drives.length + 1),
+        company,
+        role,
+        package: pkg,
+        minCgpa,
+        branches
+      };
+
+      drives.push(newDrive);
+      saveData();
+      closeModal('addDriveModal');
+      renderCampusDrives();
+      showToast(`Recruitment Drive for ${company} published!`, 'success');
+    }
+
+    function renderCampusDrives() {
+      const container = document.getElementById('campusDrivesGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      drives.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'panel-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <h3 style="font-weight:800; font-size:1.15rem;">${d.company}</h3>
+            <span style="background:var(--primary-50); color:var(--primary-600); padding:0.2rem 0.6rem; border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700;">${d.package}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">Role: ${d.role}</p>
+          <div style="font-size:0.8rem; margin-bottom:1rem;"><strong>Eligibility:</strong> CGPA &ge; ${d.minCgpa.toFixed(2)} • ${d.branches}</div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Application submitted for ${d.company}!', 'success')">🚀 Apply for Drive</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateMetricsAndAnalytics() {
+      const total = students.length;
+      const placed = students.filter(s => s.placementStatus === 'Placed').length;
+      const unplaced = total - placed;
+      const rate = total > 0 ? (placed / total) * 100 : 0;
+
+      document.getElementById('statTotalStudents').textContent = total;
+      document.getElementById('statPlacedStudents').textContent = placed;
+      document.getElementById('statUnplacedStudents').textContent = unplaced;
+      document.getElementById('statPlacementRate').textContent = `${rate.toFixed(1)}%`;
+
+      document.getElementById('statPlacedBar').style.width = `${total > 0 ? (placed / total) * 100 : 0}%`;
+      document.getElementById('statUnplacedBar').style.width = `${total > 0 ? (unplaced / total) * 100 : 0}%`;
+      document.getElementById('statRateBar').style.width = `${rate}%`;
+
+      if (students.length > 0) {
+        const top = [...students].sort((a, b) => b.cgpa - a.cgpa)[0];
+        document.getElementById('statTopCgpaSubtext').textContent = `Top CGPA: ${top.name} — ${top.cgpa.toFixed(1)}`;
+      }
+
+      // Department Dashboard Breakdown
+      const deptList = document.getElementById('deptDashboardList');
+      if (deptList) {
+        deptList.innerHTML = '';
+        DEPARTMENTS.forEach(dept => {
+          const dStudents = students.filter(s => s.department === dept);
+          const dPlaced = dStudents.filter(s => s.placementStatus === 'Placed').length;
+          const dRate = dStudents.length > 0 ? (dPlaced / dStudents.length) * 100 : 0;
+
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.25rem;">
+              <strong>${dept}</strong>
+              <span style="color:var(--text-muted);">${dPlaced} / ${dStudents.length} placed (${dRate.toFixed(0)}%)</span>
+            </div>
+            <div class="mini-progress"><div class="mini-progress-bar" style="width: ${dRate}%; background: #6366f1;"></div></div>
+          `;
+          deptList.appendChild(row);
+        });
+      }
+
+      // Dashboard Test Summary Strip
+      const testSumList = document.getElementById('dashboardTestSummaryList');
+      if (testSumList) {
+        testSumList.innerHTML = '';
+        tests.slice(0, 3).forEach(t => {
+          const tResults = results.filter(r => r.testId === t.id);
+          const tPassed = tResults.filter(r => r.passed).length;
+          const passRate = tResults.length > 0 ? Math.round((tPassed / tResults.length) * 100) : 0;
+
+          const div = document.createElement('div');
+          div.style.cssText = 'padding:0.75rem; background:var(--bg-surface-subtle); border-radius:var(--radius-md); font-size:0.85rem; display:flex; justify-content:space-between; align-items:center;';
+          div.innerHTML = `
+            <div>
+              <strong>${t.title}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${t.company} • ${tResults.length} attended</div>
+            </div>
+            <span class="status-badge ${passRate >= 50 ? 'pass' : 'fail'}">${passRate}% Pass</span>
+          `;
+          testSumList.appendChild(div);
+        });
+      }
+
+      // Admin & Staff Assessment Overview Strip
+      document.getElementById('statAdminTotalTests').textContent = tests.length;
+      document.getElementById('statAdminTotalAttended').textContent = results.length;
+      const passedCount = results.filter(r => r.passed).length;
+      const adminPassRate = results.length > 0 ? Math.round((passedCount / results.length) * 100) : 0;
+      document.getElementById('statAdminPassRate').textContent = `${adminPassRate}%`;
+      document.getElementById('statAdminPassCount').textContent = `${passedCount} of ${results.length} passed`;
+
+      if (results.length > 0) {
+        const topResult = [...results].sort((a, b) => b.percentage - a.percentage)[0];
+        document.getElementById('statAdminHighestScore').textContent = `${topResult.percentage}%`;
+        document.getElementById('statAdminTopScorer').textContent = `Top: ${topResult.studentName} (${topResult.score}/${topResult.totalMarks})`;
+      }
+
+      // Top CGPA Achievers for Analytics Page
+      const topList = document.getElementById('analyticsTopList');
+      if (topList) {
+        topList.innerHTML = '';
+        const top3 = [...students].sort((a, b) => b.cgpa - a.cgpa).slice(0, 3);
+        const medals = ['🥇', '🥈', '🥉'];
+        top3.forEach((s, idx) => {
+          const item = document.createElement('div');
+          item.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:0.6rem; background:var(--bg-surface-subtle); border-radius:var(--radius-md);';
+          item.innerHTML = `
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span>${medals[idx]}</span>
+              <div><strong>${s.name}</strong> <span style="font-size:0.75rem; color:var(--text-muted);">(${s.department})</span></div>
+            </div>
+            <strong style="font-family:var(--font-mono); color:var(--primary-600);">${s.cgpa.toFixed(2)}</strong>
+          `;
+          topList.appendChild(item);
+        });
+      }
+    }
+
+    function exportToCSV() {
+      const headers = ['Register No', 'Name', 'Department', 'CGPA', 'Placement Status'];
+      const rows = students.map(s => [s.regNumber, `"${s.name}"`, s.department, s.cgpa.toFixed(2), s.placementStatus]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'student-placement-data-2026.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Exported student placement data CSV', 'success');
+    }
+
+    function exportResultsCSV() {
+      const headers = ['Student Name', 'Register No', 'Department', 'Test Name', 'Score', 'Total Marks', 'Percentage', 'Result', 'Date'];
+      const rows = results.map(r => [`"${r.studentName}"`, r.regNumber, r.department, `"${r.testTitle}"`, r.score, r.totalMarks, `${r.percentage}%`, r.passed ? 'PASS' : 'FAIL', r.date]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'student-assessment-results-2026.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Exported test results CSV', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadData();
+      updateUiForRole();
+      navigatePage(currentUser ? 'dashboardPage' : 'loginPage');
+    });
+  </script>
+</body>
+</html>
